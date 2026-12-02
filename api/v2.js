@@ -3,7 +3,7 @@
 
   var api = factory(root);
   if (typeof module === 'object' && module.exports) module.exports = api;
-  if (root) root.UserSense = api;
+  if (root) root.VISUPOA = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this), function (global) {
   'use strict';
 
@@ -126,7 +126,7 @@
     try {
       fn.call(context, value);
     } catch (error) {
-      if (typeof console !== 'undefined' && console.error) console.error('[UserSense] callback error:', error);
+      if (typeof console !== 'undefined' && console.error) console.error('[VISUPOA] callback error:', error);
     }
   }
 
@@ -171,7 +171,7 @@
     var element = isElement(node) ? node : (node && node.parentElement);
     if (!element || typeof element.closest !== 'function') return false;
     try {
-      return !!element.closest('.usersense-panel, .usersense-debug');
+      return !!element.closest('.VISUPOA-panel, .VISUPOA-debug');
     } catch (error) {
       return false;
     }
@@ -509,7 +509,7 @@
         try {
           fn();
         } catch (error) {
-          if (typeof console !== 'undefined' && console.error) console.error('[UserSense] timer error:', error);
+          if (typeof console !== 'undefined' && console.error) console.error('[VISUPOA] timer error:', error);
         }
       }, Math.max(0, delay));
       this._timers.add(id);
@@ -2243,7 +2243,7 @@
       return toNumber(value, 0).toFixed(digits);
     };
     var lines = [
-      'UserSense v' + VERSION,
+      'VISUPOA v' + VERSION,
       '状态: ' + (STATE_LABELS[result.dominant] || result.dominant) + ' (' + pct(result.confidence) + ')',
       '候选: ' + (result.candidateState ? (STATE_LABELS[result.candidateState] || result.candidateState) : '无'),
       '触发: ' + (result.triggered ? '是' : '否') + (result.newEpisode ? '（新）' : ''),
@@ -2296,7 +2296,7 @@
     return lines.join('\n');
   }
 
-  var UserSense = {
+  var VISUPOA = {
     VERSION: VERSION,
     STATES: PROBLEM_STATES.slice(),
 
@@ -2463,10 +2463,10 @@
 
   if (isBrowser) {
     var boot = function () {
-      if (global.__USER_SENSE_AUTO__ === false) return;
-      if (global.UserSenseConfig === false) return;
-      if (UserSense._timer) return;
-      UserSense.init(global.UserSenseConfig || {});
+      if (global.__VISUPOA_AUTO__ === false) return;
+      if (global.VISUPOAConfig === false) return;
+      if (VISUPOA._timer) return;
+      VISUPOA.init(global.VISUPOAConfig || {});
     };
 
     if (document.readyState === 'loading') {
@@ -2476,5 +2476,5 @@
     }
   }
 
-  return UserSense;
+  return VISUPOA;
 });
