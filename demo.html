@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公租房保障资格申请</title>
+  <style>
+    :root {
+      --gov-blue: #0b3a6e;
+      --gov-blue-dark: #072a52;
+      --gov-blue-soft: #eef4fb;
+      --gov-red: #b42318;
+      --bg: #f2f4f7;
+      --surface: #ffffff;
+      --surface-muted: #f8f9fb;
+      --ink: #1d2939;
+      --ink-soft: #344054;
+      --muted: #667085;
+      --muted-light: #98a2b3;
+      --line: #e4e7ec;
+      --line-strong: #d0d5dd;
+      --success: #067647;
+      --success-soft: #ecfdf3;
+      --danger: #b42318;
+      --radius: 6px;
+      --debug-width: 390px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      /* Safari */
+      -moz-user-select: none;
+      /* Firefox */
+      -ms-user-select: none;
+      /* IE10+ */
+      user-select: none;
+      /* 标准语法 */
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code {
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #f2f4f7;
+      color: var(--ink-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    .gov-topbar {
+      color: rgba(255, 255, 255, 0.82);
+      background: var(--gov-blue-dark);
+      font-size: 11px;
+    }
+
+    .gov-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1180px, 100%);
+      height: 30px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .gov-topbar-left,
+    .gov-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .gov-topbar .env {
+      padding: 1px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 2px;
+      font-size: 10px;
+    }
+
+    .gov-masthead {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gov-masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: min(1180px, 100%);
+      min-height: 82px;
+      margin: 0 auto;
+      padding: 12px 20px;
+    }
+
+    .gov-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .gov-seal {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      place-items: center;
+      border: 1px solid #b8cce4;
+      border-radius: 50%;
+      background: var(--gov-blue);
+      color: #fff;
+      font-family: "Songti SC", "SimSun", serif;
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.12);
+    }
+
+    .gov-brand strong {
+      display: block;
+      color: var(--gov-blue);
+      font-family: "Songti SC", "SimSun", serif;
+      font-size: 23px;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+
+    .gov-brand small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    .gov-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .gov-user strong {
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .gov-user span {
+      color: var(--line-strong);
+    }
+
+    .gov-nav {
+      color: #fff;
+      background: var(--gov-blue);
+    }
+
+    .gov-nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      width: min(1180px, 100%);
+      height: 42px;
+      margin: 0 auto;
+      padding: 0 20px;
+      font-size: 13px;
+    }
+
+    .gov-nav-inner span {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    .gov-nav-inner span.is-active {
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    .gov-main {
+      padding: 18px 0 48px;
+    }
+
+    .container {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+      color: var(--muted-light);
+      font-size: 11px;
+    }
+
+    .breadcrumb strong {
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .service-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gov-blue);
+      background: var(--surface);
+    }
+
+    .service-dept {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--gov-blue);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .service-header h1 {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Songti SC", "SimSun", serif;
+      font-size: 30px;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+
+    .service-subtitle {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .service-header .btn {
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .service-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      padding: 12px 24px;
+      border: 1px solid var(--line);
+      border-top: 0;
+      background: var(--surface-muted);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .service-meta b {
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin: 16px 0;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      list-style: none;
+    }
+
+    .steps li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-right: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .steps li:last-child {
+      border-right: 0;
+    }
+
+    .steps li span {
+      display: grid;
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .steps li.is-active {
+      color: var(--gov-blue);
+      background: var(--gov-blue-soft);
+      font-weight: 600;
+    }
+
+    .steps li.is-active span {
+      border-color: var(--gov-blue);
+      background: var(--gov-blue);
+      color: #fff;
+    }
+
+    .steps li.is-done {
+      color: var(--success);
+    }
+
+    .steps li.is-done span {
+      border-color: var(--success);
+      background: var(--success);
+      color: #fff;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      align-items: start;
+      gap: 16px;
+    }
+
+    .content-column {
+      min-width: 0;
+    }
+
+    .side-column {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .card+.card {
+      margin-top: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-muted);
+    }
+
+    .card-header h2 {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Songti SC", "SimSun", serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .card-header .stage {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .card-header .btn {
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      padding: 22px 24px;
+    }
+
+    .guide h3 {
+      margin: 22px 0 8px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .guide h3:first-child {
+      margin-top: 0;
+    }
+
+    .guide p {
+      margin: 0 0 10px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      text-align: justify;
+    }
+
+    .guide ol,
+    .guide ul {
+      margin: 0 0 12px;
+      padding-left: 22px;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .guide li {
+      margin: 5px 0;
+    }
+
+    .guide-note {
+      margin: 16px 0;
+      padding: 11px 13px;
+      border-left: 3px solid var(--gov-blue);
+      background: var(--gov-blue-soft);
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .agree-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .agree-line input {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      flex: 0 0 15px;
+      accent-color: var(--gov-blue);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .action-row .spacer {
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      background: #fff;
+      color: var(--ink-soft);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: #98a2b3;
+      background: var(--surface-muted);
+    }
+
+    .btn-primary {
+      border-color: var(--gov-blue);
+      background: var(--gov-blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      border-color: var(--gov-blue-dark);
+      background: var(--gov-blue-dark);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      min-height: 28px;
+      padding: 3px 9px;
+      font-size: 11px;
+    }
+
+    .text-button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--gov-blue);
+      cursor: pointer;
+      font-size: 11px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .text-button:hover {
+      color: var(--gov-blue-dark);
+    }
+
+    [aria-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed !important;
+    }
+
+    .side-card {
+      position: relative;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .side-card h3 {
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .side-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .side-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .side-list div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 11px;
+    }
+
+    .side-list div:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .side-list dt,
+    .side-list span:first-child {
+      color: var(--muted);
+    }
+
+    .side-list dd,
+    .side-list span:last-child {
+      margin: 0;
+      color: var(--ink-soft);
+      text-align: right;
+    }
+
+    .maintenance {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+      border: 1px solid #fecdca;
+      background: #fffbfa;
+    }
+
+    .maintenance strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--danger);
+      font-size: 12px;
+    }
+
+    .maintenance p {
+      margin: 0 0 12px;
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
+    .maintenance .btn {
+      align-self: flex-start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field>span:first-child {
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .field>span:first-child em {
+      color: var(--danger);
+      font-style: normal;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      outline: 0;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--gov-blue);
+      box-shadow: 0 0 0 2px rgba(11, 58, 110, 0.08);
+    }
+
+    .material-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-muted);
+    }
+
+    .material-block h3 {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .material-block p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 0;
+      margin: 0 0 20px;
+      padding: 0;
+      border: 1px solid var(--line);
+    }
+
+    .review-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .review-row:last-child {
+      border-bottom: 0;
+    }
+
+    .review-row span:first-child {
+      color: var(--muted);
+      flex: 0 0 90px;
+    }
+
+    .review-row span:last-child {
+      color: var(--ink-soft);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .declaration {
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: var(--surface-muted);
+      color: var(--ink-soft);
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .declaration h3 {
+      margin: 0 0 8px;
+      font-size: 13px;
+    }
+
+    .declaration p {
+      margin: 0 0 9px;
+      text-align: justify;
+    }
+
+    .declaration p:last-child {
+      margin-bottom: 0;
+    }
+
+    .success {
+      padding: 44px 24px;
+      text-align: center;
+    }
+
+    .success-mark {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 22px;
+    }
+
+    .success h2 {
+      margin: 0 0 7px;
+      font-family: "Songti SC", "SimSun", serif;
+      font-size: 23px;
+      letter-spacing: 0.02em;
+    }
+
+    .success p {
+      max-width: 480px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .application-no {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      background: var(--surface-muted);
+      color: var(--ink-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+
+    .success-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .legal {
+      margin-top: 16px;
+    }
+
+    .legal .card-body {
+      padding-top: 16px;
+      padding-bottom: 18px;
+    }
+
+    .legal p {
+      margin: 0 0 9px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      text-align: justify;
+    }
+
+    .legal p:last-child {
+      margin-bottom: 0;
+    }
+
+    .page-footer {
+      margin-top: 26px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .footer-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 16px 20px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .debug-launcher {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid #344054;
+      border-radius: 999px;
+      background: #101828;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.22);
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .debug-launcher:hover {
+      background: #1d2939;
+    }
+
+    .launcher-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #12b76a;
+      box-shadow: 0 0 0 3px rgba(18, 183, 106, 0.16);
+    }
+
+    .debug-panel {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1600;
+      display: flex;
+      flex-direction: column;
+      width: var(--debug-width);
+      max-height: min(72vh, 720px);
+      border: 1px solid #1f2a3c;
+      border-radius: 8px;
+      overflow: hidden;
+      color: #cbd5e1;
+      background: #0b1220;
+      box-shadow: 0 20px 60px rgba(2, 6, 23, 0.35);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+    }
+
+    .debug-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      background: #111c2e;
+      flex-shrink: 0;
+    }
+
+    .debug-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .debug-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #12b76a;
+    }
+
+    .debug-tag {
+      padding: 1px 4px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 3px;
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8px;
+      font-weight: 400;
+    }
+
+    .debug-controls {
+      display: flex;
+      gap: 5px;
+    }
+
+    .debug-controls button {
+      height: 24px;
+      padding: 0 7px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.08);
+      color: #cbd5e1;
+      cursor: pointer;
+      font-size: 9px;
+    }
+
+    .debug-controls button:hover {
+      background: rgba(148, 163, 184, 0.18);
+    }
+
+    .debug-content {
+      min-height: 0;
+      padding: 12px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+
+    .debug-summary {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.55fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .debug-summary div {
+      min-width: 0;
+      padding: 6px 7px;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.05);
+    }
+
+    .debug-summary span {
+      display: block;
+      color: #64748b;
+      font-size: 8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .debug-summary strong {
+      display: block;
+      margin-top: 1px;
+      overflow: hidden;
+      color: #e2e8f0;
+      font-size: 10px;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .debug-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0 5px;
+      color: #64748b;
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .debug-section-title button {
+      border: 0;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 8px;
+    }
+
+    .score-list {
+      display: grid;
+      gap: 5px;
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 32px;
+      align-items: center;
+      gap: 7px;
+      color: #94a3b8;
+      font-size: 9px;
+    }
+
+    .score-track {
+      height: 4px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    .score-track i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      transition: width 0.25s ease;
+    }
+
+    .score-row b {
+      color: #cbd5e1;
+      font-size: 8px;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 6px;
+    }
+
+    .metric {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 5px;
+      border-radius: 3px;
+      background: rgba(148, 163, 184, 0.05);
+      color: #64748b;
+      font-size: 8px;
+    }
+
+    .metric b {
+      color: #cbd5e1;
+      font-size: 8px;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .reason-list {
+      display: grid;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .reason-list li {
+      padding: 5px 7px;
+      border-left: 2px solid #f79009;
+      border-radius: 0 3px 3px 0;
+      background: rgba(247, 144, 9, 0.07);
+      color: #fdba74;
+      font-size: 8px;
+      line-height: 1.45;
+    }
+
+    .reason-list .empty {
+      border-left-color: #334155;
+      background: rgba(148, 163, 184, 0.05);
+      color: #64748b;
+    }
+
+    .event-log {
+      display: grid;
+      gap: 3px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .event-log li {
+      display: flex;
+      gap: 6px;
+      color: #94a3b8;
+      font-size: 8px;
+      line-height: 1.4;
+    }
+
+    .event-log time {
+      flex: 0 0 44px;
+      color: #475569;
+    }
+
+    .event-log span {
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .debug-foot {
+      margin: 10px 0 0;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      color: #475569;
+      font-size: 8px;
+      line-height: 1.5;
+    }
+
+    .debug-foot code {
+      background: rgba(148, 163, 184, 0.1);
+      color: #94a3b8;
+      font-size: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-column {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .gov-masthead-inner {
+        padding: 10px 14px;
+      }
+
+      .gov-brand strong {
+        font-size: 19px;
+      }
+
+      .gov-brand small,
+      .gov-user {
+        display: none;
+      }
+
+      .gov-nav-inner {
+        gap: 20px;
+        padding: 0 14px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .container {
+        padding: 0 14px;
+      }
+
+      .service-header {
+        display: block;
+        padding: 18px;
+      }
+
+      .service-header h1 {
+        font-size: 24px;
+      }
+
+      .service-header .btn {
+        margin-top: 14px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .steps li:nth-child(2) {
+        border-right: 0;
+      }
+
+      .steps li:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .card-body {
+        padding: 18px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .material-block {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .review-row {
+        gap: 12px;
+      }
+
+      .review-row span:first-child {
+        flex-basis: 80px;
+      }
+
+      .debug-launcher {
+        right: 14px;
+        bottom: 14px;
+      }
+
+      .debug-panel {
+        right: 12px;
+        bottom: 12px;
+        width: calc(100vw - 24px);
+        max-height: 74vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="gov-topbar">
+      <div class="gov-topbar-inner">
+        <div class="gov-topbar-left">
+          <span>云州市人民政府</span>
+          <span class="env">演示环境</span>
+        </div>
+        <div class="gov-topbar-right">
+          <span>无障碍浏览</span>
+          <span>长者模式</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gov-masthead">
+      <div class="gov-masthead-inner">
+        <div class="gov-brand">
+          <div class="gov-seal">云</div>
+          <div>
+            <strong>云州市政务服务网</strong>
+            <small>住房保障服务专区</small>
+          </div>
+        </div>
+        <div class="gov-user">
+          <span>张**</span>
+          <span>|</span>
+          <span>个人中心</span>
+          <span>|</span>
+          <span>退出</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="gov-nav" aria-label="政务服务导航">
+      <div class="gov-nav-inner">
+        <span>首页</span>
+        <span>个人服务</span>
+        <span>法人服务</span>
+        <span>部门服务</span>
+        <span class="is-active">办事指南</span>
+        <span>政务公开</span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="gov-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <span>首页</span>
+        <span>/</span>
+        <span>住房保障</span>
+        <span>/</span>
+        <span>公租房</span>
+        <span>/</span>
+        <strong>保障资格申请</strong>
+      </nav>
+
+      <section class="service-header">
+        <div>
+          <span class="service-dept">云州市住房保障中心</span>
+          <h1>公租房保障资格申请</h1>
+          <p class="service-subtitle">面向符合条件的城镇住房困难家庭、新就业无房职工及稳定就业外来务工人员。</p>
+        </div>
+        <button type="button" class="btn btn-primary" aria-disabled="true">在线办理</button>
+      </section>
+
+      <div class="service-meta">
+        <span>事项类型：<b>公共服务</b></span>
+        <span>办理时限：<b>5 个工作日</b></span>
+        <span>收费标准：<b>免费</b></span>
+        <span>办理方式：<b>在线申报</b></span>
+        <span>服务对象：<b>个人</b></span>
+      </div>
+
+      <ol class="steps" aria-label="办理步骤">
+        <li class="is-active" data-step="1"><span>1</span>阅读须知</li>
+        <li data-step="2"><span>2</span>填写信息</li>
+        <li data-step="3"><span>3</span>确认提交</li>
+        <li data-step="4"><span>4</span>完成</li>
+      </ol>
+
+      <div class="layout">
+        <div class="content-column">
+          <section id="step1" class="card">
+            <div class="card-header">
+              <h2>办理须知</h2>
+              <span class="stage">STEP 1 / 4</span>
+            </div>
+            <div class="card-body guide">
+              <div class="guide-note">
+                请申请人仔细阅读本须知，确认符合受理条件并备齐申请材料。提交申请即视为对所填信息和材料真实性作出承诺。
+              </div>
+
+              <h3>一、受理范围</h3>
+              <p>本事项适用于云州市行政区域内，申请公共租赁住房保障资格的家庭及个人。申请主体应当具有完全民事行为能力，并符合住房、收入、户籍或稳定就业等条件。</p>
+              <p>申请人应当以家庭为单位提出申请。家庭成员包括申请人、配偶及未成年子女；其他共同居住人员按照本市公共租赁住房相关规定认定。</p>
+
+              <h3>二、受理条件</h3>
+              <ol>
+                <li>申请人具有本市城镇户籍，或在本市稳定就业并连续缴纳社会保险满规定年限。</li>
+                <li>家庭人均可支配收入低于上年度本市城镇居民人均可支配收入的一定比例。</li>
+                <li>家庭在本市无自有住房，或人均住房建筑面积低于规定标准。</li>
+                <li>申请家庭未享受其他形式的住房保障政策，或已按规定退出。</li>
+                <li>申请人及共同申请家庭成员无正在进行的住房保障申请。</li>
+                <li>法律法规及本市住房保障政策规定的其他条件。</li>
+              </ol>
+
+              <h3>三、申请材料</h3>
+              <ul>
+                <li>公共租赁住房保障资格申请表。</li>
+                <li>申请人及共同申请家庭成员的身份证明、户籍证明。</li>
+                <li>婚姻状况证明；离异的，提供离婚证明及子女抚养相关材料。</li>
+                <li>收入证明、社会保险缴纳证明或就业失业登记证明。</li>
+                <li>住房状况证明及其他需要补充说明的材料。</li>
+              </ul>
+              <p>能够通过政务数据共享获取的材料，申请人可免于提交；无法共享的，应当按要求上传原件扫描件或照片。</p>
+
+              <h3>四、办理流程</h3>
+              <p>申请人阅读须知并确认后，在线填写家庭基本信息、住房及收入情况，上传申请材料并提交。受理机构将在 5 个工作日内完成初审，初审通过后进入复核、公示等程序。</p>
+              <p>申请材料不齐全或不符合法定形式的，受理机构将按规定处理。申请人应当及时关注办理状态，并根据要求补充材料。</p>
+
+              <h3>五、注意事项</h3>
+              <p>一、申请人应当如实填报家庭人口、住房、收入等信息。隐瞒、虚报或提供虚假材料的，一经查实，将取消申请资格，并按照有关规定处理。</p>
+              <p>二、申请过程中，家庭成员、住房、收入等情况发生变化的，应当及时报告。未及时报告的，可能影响资格认定和后续保障。</p>
+              <p>三、同一申请家庭不得重复申请。重复提交的，以最后一次有效申请为准，由此产生的不利后果由申请人承担。</p>
+              <p>四、申请人应当妥善保管申请账号及个人信息。因账号出借、信息泄露等造成的结果，由申请人自行承担。</p>
+              <p>五、受理机构将通过政务数据共享、函询、实地核查等方式核验申请信息。申请人应当予以配合。</p>
+              <p>六、本须知未尽事宜，按照国家和本市公共租赁住房管理有关规定执行。</p>
+
+              <label class="agree-line">
+                <input id="guideAgree" type="checkbox">
+                <span>本人已阅读并理解上述办理须知，承诺所填信息及提交材料真实、完整、有效。</span>
+              </label>
+
+              <div class="action-row">
+                <button type="button" id="guideNext" class="btn btn-primary" aria-disabled="true">下一步</button>
+                <button type="button" id="guideBackTop" class="btn btn-secondary">上一步</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="step2" class="card" hidden>
+            <div class="card-header">
+              <h2>填写申请信息</h2>
+              <span class="stage">STEP 2 / 4</span>
+              <button type="button" class="btn btn-primary btn-sm" aria-disabled="true">下一步</button>
+            </div>
+            <div class="card-body">
+              <form id="applyForm" novalidate>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>申请人姓名 <em>*</em></span>
+                    <input id="applicantName" type="text" autocomplete="name" placeholder="请输入姓名">
+                  </label>
+                  <label class="field">
+                    <span>身份证号 <em>*</em></span>
+                    <input id="idCard" type="text" autocomplete="off" placeholder="18 位身份证号">
+                  </label>
+                  <label class="field">
+                    <span>联系电话 <em>*</em></span>
+                    <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="11 位手机号">
+                  </label>
+                  <label class="field">
+                    <span>家庭人数 <em>*</em></span>
+                    <input id="household" type="number" min="1" max="20" placeholder="请输入家庭人数">
+                  </label>
+                  <label class="field full">
+                    <span>现居住地址 <em>*</em></span>
+                    <input id="address" type="text" autocomplete="street-address" placeholder="请输入现居住地址">
+                  </label>
+                </div>
+
+                <div class="material-block">
+                  <div>
+                    <h3>申请材料</h3>
+                    <p id="materialState">已获取 0 项材料</p>
+                  </div>
+                  <button type="button" id="refreshMaterials" class="btn btn-secondary btn-sm">重新获取材料清单</button>
+                </div>
+
+                <div class="action-row">
+                  <button type="button" id="saveDraft" class="text-button">暂存</button>
+                  <button type="button" id="nextConfirm" class="btn btn-primary" aria-disabled="true">下一步</button>
+                  <span class="spacer"></span>
+                  <button type="button" id="backGuide" class="btn btn-secondary">上一步</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="step3" class="card" hidden>
+            <div class="card-header">
+              <h2>确认申请信息</h2>
+              <span class="stage">STEP 3 / 4</span>
+              <button type="button" class="btn btn-primary btn-sm" aria-disabled="true">确认提交</button>
+            </div>
+            <div class="card-body">
+              <div class="review-list">
+                <div class="review-row"><span>申请人</span><span id="reviewName">—</span></div>
+                <div class="review-row"><span>身份证号</span><span id="reviewId">—</span></div>
+                <div class="review-row"><span>联系电话</span><span id="reviewPhone">—</span></div>
+                <div class="review-row"><span>家庭人数</span><span id="reviewHousehold">—</span></div>
+                <div class="review-row"><span>居住地址</span><span id="reviewAddress">—</span></div>
+              </div>
+
+              <div class="declaration">
+                <h3>申请承诺书</h3>
+                <p>本人自愿申请云州市公共租赁住房保障资格，并郑重承诺：本人及共同申请家庭成员所填报的户籍、婚姻、住房、收入、财产、就业等信息真实、准确、完整。</p>
+                <p>本人已知悉公共租赁住房保障政策的相关规定，同意受理机构通过政务数据共享、部门函询、实地核查等方式对申请信息进行核验。</p>
+                <p>本人承诺在申请及保障期间，如家庭人口、住房、收入、就业等情况发生变化，将按规定及时报告。因未及时报告产生的后果，由本人承担。</p>
+                <p>本人明确知悉，隐瞒、虚报、伪造证明材料或以其他不正当手段取得保障资格的，将依法依规承担相应责任。</p>
+                <p>本人同意受理机构在资格审核、公示、配租及后续管理中，依法使用本次申请所提交的信息和材料。</p>
+              </div>
+
+              <label class="agree-line">
+                <input id="finalAgree" type="checkbox">
+                <span>本人已阅读并同意上述承诺内容，确认提交的申请信息和材料真实有效。</span>
+              </label>
+
+              <div class="action-row">
+                <button type="button" id="submitApplication" class="btn btn-primary" aria-disabled="true">提交申请</button>
+                <span class="spacer"></span>
+                <button type="button" id="backEdit" class="btn btn-secondary">上一步</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="step4" class="card" hidden>
+            <div class="success">
+              <div class="success-mark">✓</div>
+              <h2>申请已提交</h2>
+              <p>您的公共租赁住房保障资格申请已进入受理流程。请留意办理状态，并按受理机构要求补充材料。</p>
+              <div id="applicationNo" class="application-no">SL-000000</div>
+              <div class="success-actions">
+                <button type="button" id="resetApplication" class="btn btn-primary">返回首页</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card legal">
+            <div class="card-header">
+              <h2>办理依据</h2>
+              <span class="stage">REFERENCE</span>
+            </div>
+            <div class="card-body">
+              <p>《公共租赁住房管理办法》（住房和城乡建设部令第 11 号）</p>
+              <p>《云州市公共租赁住房保障办法》及其实施细则</p>
+              <p>《云州市住房保障家庭收入、住房状况认定标准》</p>
+              <p>本页面为前端演示环境，所列政策名称、办理时限及受理条件仅用于展示交互流程，不作为实际办事依据。</p>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <div id="entryCard" class="side-card">
+            <h3>办理入口</h3>
+            <p>请确认已阅读办理须知并勾选承诺事项。</p>
+            <button type="button" id="startApply" class="btn btn-primary btn-block" aria-disabled="true">开始填报</button>
+
+            <div id="maintenanceNotice" class="maintenance">
+              <strong>系统维护公告</strong>
+              <p>为保障业务系统稳定运行，平台将于今日 22:00 至次日 02:00 进行例行维护。维护期间部分在线办理功能可能无法使用。</p>
+              <button type="button" id="closeMaintenance" class="btn btn-secondary btn-sm">关闭公告</button>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <h3>办理信息</h3>
+            <dl class="side-list">
+              <div>
+                <dt>办理时限</dt>
+                <dd>5 个工作日</dd>
+              </div>
+              <div>
+                <dt>收费标准</dt>
+                <dd>免费</dd>
+              </div>
+              <div>
+                <dt>受理机构</dt>
+                <dd>云州市住房保障中心</dd>
+              </div>
+              <div>
+                <dt>咨询电话</dt>
+                <dd>0571-00000000</dd>
+              </div>
+              <div>
+                <dt>办理地点</dt>
+                <dd>云州市民中心 A 区</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="side-card">
+            <h3>办理说明</h3>
+            <p>请使用本人真实信息填报。申请材料可通过政务数据共享获取的，无需重复上传。</p>
+            <p>如需帮助，请前往市民中心住房保障窗口咨询。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-inner">
+      主办：云州市政务服务管理局　承办：云州市住房保障中心<br>
+      本页面为前端演示环境，不连接政务后台，不产生真实申请记录。
+    </div>
+  </footer>
+
+  <button type="button" id="debugLauncher" class="debug-launcher usersense-debug" aria-expanded="false"
+    aria-controls="debugPanel">
+    <span class="launcher-dot"></span>
+    <span>调试</span>
+  </button>
+
+  <aside id="debugPanel" class="debug-panel usersense-debug" role="dialog" aria-label="UserSense 调试窗口" hidden>
+    <div class="debug-header">
+      <div class="debug-title">
+        <span class="debug-live-dot"></span>
+        <span>UserSense 调试</span>
+        <span class="debug-tag">v2.0.0</span>
+      </div>
+      <div class="debug-controls">
+        <button type="button" id="copyDiagnostics">复制</button>
+        <button type="button" id="debugClose" aria-label="关闭调试窗口">关闭</button>
+      </div>
+    </div>
+    <div class="debug-content">
+      <div class="debug-summary">
+        <div><span>内部状态</span><strong id="debugState">预热中</strong></div>
+        <div><span>置信度</span><strong id="debugConfidence">0%</strong></div>
+        <div><span>采样</span><strong id="debugTick">000</strong></div>
+      </div>
+
+      <div class="debug-section-title"><span>分数 / SCORES</span><span>0 — 1</span></div>
+      <div id="debugScores" class="score-list"></div>
+
+      <div class="debug-section-title"><span>关键特征 / FEATURES</span><span>实时</span></div>
+      <div id="debugMetrics" class="metric-grid"></div>
+
+      <div class="debug-section-title"><span>判断依据 / REASONS</span><span id="debugReasonCount">0</span></div>
+      <ul id="debugReasons" class="reason-list"></ul>
+
+      <div class="debug-section-title">
+        <span>业务事件 / EVENTS</span>
+        <button type="button" id="clearLog">清空</button>
+      </div>
+      <ol id="debugLog" class="event-log"></ol>
+
+      <p class="debug-foot">
+        页面不展示 UserSense 业务提示，所有判断仅在本窗口可见。
+        本窗口和“调试”按钮带有 <code>.usersense-debug</code> 类，不会被统计为业务操作。
+      </p>
+    </div>
+  </aside>
+
+  <script src="./api/v2.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (!window.UserSense) {
+        var fallback = document.getElementById('debugState');
+        if (fallback) fallback.textContent = '未加载 v2.js';
+        return;
+      }
+
+      var SCORE_META = [
+        { key: 'blocked', label: '受阻', color: '#f04438' },
+        { key: 'frustration', label: '烦躁', color: '#f79009' },
+        { key: 'confusion', label: '困惑', color: '#eaaa08' },
+        { key: 'lost', label: '迷失', color: '#2e90fa' },
+        { key: 'engaged', label: '参与', color: '#12b76a' }
+      ];
+
+      var STATE_LABELS = {
+        neutral: '正常',
+        confusion: '困惑',
+        frustration: '烦躁',
+        lost: '迷失',
+        blocked: '受阻'
+      };
+
+      var demoState = {
+        step: 1,
+        saved: false,
+        materialLoaded: false,
+        materialAttempts: 0,
+        submitAttempts: 0,
+        completed: false
+      };
+
+      var tickCount = 0;
+      var eventLogs = [];
+      var lastResult = null;
+
+      var debugLauncher = document.getElementById('debugLauncher');
+      var debugPanel = document.getElementById('debugPanel');
+      var debugState = document.getElementById('debugState');
+      var debugConfidence = document.getElementById('debugConfidence');
+      var debugTick = document.getElementById('debugTick');
+      var debugScores = document.getElementById('debugScores');
+      var debugMetrics = document.getElementById('debugMetrics');
+      var debugReasons = document.getElementById('debugReasons');
+      var debugReasonCount = document.getElementById('debugReasonCount');
+      var debugLog = document.getElementById('debugLog');
+      var entryCard = document.getElementById('entryCard');
+      var maintenanceNotice = document.getElementById('maintenanceNotice');
+      var startApply = document.getElementById('startApply');
+      var guideAgree = document.getElementById('guideAgree');
+      var applyForm = document.getElementById('applyForm');
+      var applicantName = document.getElementById('applicantName');
+      var idCard = document.getElementById('idCard');
+      var phone = document.getElementById('phone');
+      var household = document.getElementById('household');
+      var address = document.getElementById('address');
+      var saveDraft = document.getElementById('saveDraft');
+      var nextConfirm = document.getElementById('nextConfirm');
+      var materialState = document.getElementById('materialState');
+      var refreshMaterials = document.getElementById('refreshMaterials');
+      var finalAgree = document.getElementById('finalAgree');
+      var submitApplication = document.getElementById('submitApplication');
+      var applicationNo = document.getElementById('applicationNo');
+
+      var step1 = document.getElementById('step1');
+      var step2 = document.getElementById('step2');
+      var step3 = document.getElementById('step3');
+      var step4 = document.getElementById('step4');
+
+      function pad(value) {
+        return String(value).padStart(2, '0');
+      }
+
+      function timeText(date) {
+        return pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
+      }
+
+      function scorePercent(value) {
+        var number = Number(value);
+        if (!isFinite(number)) number = 0;
+        return Math.round(Math.max(0, Math.min(1, number)) * 100);
+      }
+
+      function fixed(value, digits) {
+        var number = Number(value);
+        return (isFinite(number) ? number : 0).toFixed(digits);
+      }
+
+      function appendText(parent, tag, className, text) {
+        var element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = text;
+        parent.appendChild(element);
+        return element;
+      }
+
+      function logEvent(message) {
+        eventLogs.unshift({ time: new Date(), message: message });
+        if (eventLogs.length > 14) eventLogs.length = 14;
+        if (!debugPanel.hidden) renderEventLog();
+      }
+
+      function renderEventLog() {
+        debugLog.replaceChildren();
+        if (!eventLogs.length) {
+          appendText(debugLog, 'li', 'empty', '暂无事件');
+          return;
+        }
+        eventLogs.forEach(function (item) {
+          var row = document.createElement('li');
+          appendText(row, 'time', '', timeText(item.time));
+          appendText(row, 'span', '', item.message);
+          debugLog.appendChild(row);
+        });
+      }
+
+      function setStep(step) {
+        demoState.step = step;
+        step1.hidden = step !== 1;
+        step2.hidden = step !== 2;
+        step3.hidden = step !== 3;
+        step4.hidden = step !== 4;
+        entryCard.hidden = step !== 1;
+
+        Array.prototype.forEach.call(document.querySelectorAll('.steps li'), function (element) {
+          var index = Number(element.getAttribute('data-step'));
+          element.classList.toggle('is-active', index === step);
+          element.classList.toggle('is-done', index < step);
+        });
+
+        var target = step === 1 ? step1 : step === 2 ? step2 : step === 3 ? step3 : step4;
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function setAriaInvalid(element, invalid) {
+        if (invalid) element.setAttribute('aria-invalid', 'true');
+        else element.removeAttribute('aria-invalid');
+      }
+
+      function validateForm() {
+        var checks = [
+          [applicantName, applicantName.value.trim().length >= 2],
+          [idCard, /^\d{17}[\dXx]$/.test(idCard.value.trim())],
+          [phone, /^1\d{10}$/.test(phone.value.trim())],
+          [household, Number(household.value) >= 1 && Number(household.value) <= 20],
+          [address, address.value.trim().length >= 5]
+        ];
+        var valid = true;
+        checks.forEach(function (item) {
+          if (!item[1]) valid = false;
+          setAriaInvalid(item[0], !item[1]);
+        });
+        return valid;
+      }
+
+      function markDirty() {
+        if (!demoState.saved) return;
+        demoState.saved = false;
+        nextConfirm.setAttribute('aria-disabled', 'true');
+        saveDraft.textContent = '暂存';
+      }
+
+      function enterStep3() {
+        document.getElementById('reviewName').textContent = applicantName.value.trim();
+        document.getElementById('reviewId').textContent = idCard.value.trim();
+        document.getElementById('reviewPhone').textContent = phone.value.trim();
+        document.getElementById('reviewHousehold').textContent = household.value;
+        document.getElementById('reviewAddress').textContent = address.value.trim();
+
+        finalAgree.checked = false;
+        submitApplication.setAttribute('aria-disabled', 'true');
+        setStep(3);
+        logEvent('进入确认提交');
+      }
+
+      function completeApplication() {
+        demoState.completed = true;
+        applicationNo.textContent = 'SL-' + String(Date.now()).slice(-6);
+        setStep(4);
+        logEvent('申请提交成功');
+      }
+
+      var guideNext = document.getElementById('guideNext');
+      guideNext.addEventListener('click', function () {
+        if (guideNext.getAttribute('aria-disabled') === 'true') return;
+      });
+
+      document.getElementById('guideBackTop').addEventListener('click', function () {
+        document.getElementById('step1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        logEvent('点击上一步：回到须知顶部');
+      });
+
+      guideAgree.addEventListener('change', function () {
+        startApply.setAttribute('aria-disabled', guideAgree.checked ? 'false' : 'true');
+        logEvent('阅读承诺：' + (guideAgree.checked ? '已勾选' : '已取消'));
+      });
+
+      document.getElementById('closeMaintenance').addEventListener('click', function () {
+        maintenanceNotice.hidden = true;
+        logEvent('关闭系统维护公告');
+      });
+
+      startApply.addEventListener('click', function () {
+        if (startApply.getAttribute('aria-disabled') === 'true') return;
+        if (!maintenanceNotice.hidden) return;
+        setStep(2);
+        logEvent('进入信息填报');
+      });
+
+      document.getElementById('backGuide').addEventListener('click', function () {
+        setStep(1);
+        logEvent('返回办理须知');
+      });
+
+      applyForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+      });
+
+      saveDraft.addEventListener('click', function () {
+        if (!validateForm()) {
+          logEvent('暂存失败：校验未通过');
+          return;
+        }
+        demoState.saved = true;
+        nextConfirm.setAttribute('aria-disabled', 'false');
+        saveDraft.textContent = '已暂存';
+        logEvent('信息已暂存');
+      });
+
+      nextConfirm.addEventListener('click', function () {
+        if (nextConfirm.getAttribute('aria-disabled') === 'true') return;
+        if (!demoState.saved || !validateForm()) return;
+        enterStep3();
+      });
+
+      refreshMaterials.addEventListener('click', function () {
+        demoState.materialAttempts += 1;
+        logEvent('重新获取材料清单 #' + demoState.materialAttempts);
+        if (demoState.materialAttempts < 3 || demoState.materialLoaded) return;
+        demoState.materialLoaded = true;
+        materialState.textContent = '已获取 3 项材料';
+        logEvent('材料清单已更新');
+      });
+
+      [applicantName, idCard, phone, household, address].forEach(function (field) {
+        field.addEventListener('input', function () {
+          setAriaInvalid(field, false);
+          markDirty();
+        });
+      });
+
+      document.getElementById('backEdit').addEventListener('click', function () {
+        setStep(2);
+        logEvent('返回信息填报');
+      });
+
+      finalAgree.addEventListener('change', function () {
+        submitApplication.setAttribute('aria-disabled', finalAgree.checked ? 'false' : 'true');
+        logEvent('最终承诺：' + (finalAgree.checked ? '已勾选' : '已取消'));
+      });
+
+      submitApplication.addEventListener('click', function () {
+        if (submitApplication.getAttribute('aria-disabled') === 'true') return;
+        demoState.submitAttempts += 1;
+        logEvent('提交申请 #' + demoState.submitAttempts);
+        if (demoState.submitAttempts === 1) return;
+        completeApplication();
+      });
+
+      document.getElementById('resetApplication').addEventListener('click', function () {
+        window.location.reload();
+      });
+
+      document.getElementById('clearLog').addEventListener('click', function () {
+        eventLogs = [];
+        renderEventLog();
+      });
+
+      function renderScores(scores) {
+        debugScores.replaceChildren();
+        SCORE_META.forEach(function (item) {
+          var percent = scorePercent(scores[item.key]);
+          var row = document.createElement('div');
+          row.className = 'score-row';
+          appendText(row, 'span', '', item.label);
+          var track = document.createElement('div');
+          track.className = 'score-track';
+          var fill = document.createElement('i');
+          fill.style.width = percent + '%';
+          fill.style.background = item.color;
+          track.appendChild(fill);
+          row.appendChild(track);
+          appendText(row, 'b', '', percent + '%');
+          debugScores.appendChild(row);
+        });
+      }
+
+      function renderMetrics(features, result) {
+        var metrics = [
+          ['点击次数', features.clickCount || 0],
+          ['控件点击率', fixed(features.controlClickRate, 2) + '/s'],
+          ['无响应点击', features.deadClicks || 0],
+          ['暴怒点击', features.rageClicks || 0],
+          ['禁用尝试', features.disabledAttempts || 0],
+          ['遮挡点击', features.coveredClicks || 0],
+          ['悬停犹豫', features.hoverHesitations || 0],
+          ['空闲秒数', fixed(features.idleSec, 1) + 's'],
+          ['轨迹紊乱', scorePercent(features.chaosScore) + '%'],
+          ['错误提示', features.errorSignals || 0],
+          ['滚动回退', features.scrollReversals || 0],
+          ['表单提交', features.submitCount || 0],
+          ['预热中', result.warmingUp ? '是' : '否']
+        ];
+        debugMetrics.replaceChildren();
+        metrics.forEach(function (item) {
+          var cell = document.createElement('div');
+          cell.className = 'metric';
+          appendText(cell, 'span', '', item[0]);
+          appendText(cell, 'b', '', String(item[1]));
+          debugMetrics.appendChild(cell);
+        });
+      }
+
+      function renderReasons(result) {
+        var reasons = result.activeReasons && result.activeReasons.length
+          ? result.activeReasons
+          : (result.reasons || []).filter(function (item) {
+            return result.candidateState && item.state === result.candidateState;
+          });
+        reasons = reasons.slice(0, 5);
+        debugReasonCount.textContent = String(reasons.length);
+        debugReasons.replaceChildren();
+        if (!reasons.length) {
+          appendText(debugReasons, 'li', 'empty', '暂无命中证据，或仍处于预热期。');
+          return;
+        }
+        reasons.forEach(function (item) {
+          appendText(debugReasons, 'li', '', item.detail);
+        });
+      }
+
+      function renderDebug(result) {
+        if (!result) return;
+        var label = result.warmingUp
+          ? '预热中'
+          : result.dominant === 'neutral'
+            ? '观察中'
+            : STATE_LABELS[result.dominant] || result.dominant;
+        debugState.textContent = label;
+        debugConfidence.textContent = scorePercent(result.confidence) + '%';
+        debugTick.textContent = String(tickCount).padStart(3, '0');
+        renderScores(result.scores || {});
+        renderMetrics(result.features || {}, result);
+        renderReasons(result);
+      }
+
+      function handleUpdate(result) {
+        if (!result) return;
+        lastResult = result;
+        tickCount += 1;
+        if (!debugPanel.hidden) renderDebug(result);
+      }
+
+      UserSense.on('update', handleUpdate);
+
+      UserSense.on('statechange', function (result) {
+        logEvent('内部状态变化：' + (STATE_LABELS[result.dominant] || result.dominant));
+      });
+
+      UserSense.on('trigger', function (result) {
+        logEvent('内部触发：' + (STATE_LABELS[result.activeState] || result.activeState) + ' ' + scorePercent(result.confidence) + '%');
+      });
+
+      function openDebug() {
+        debugPanel.hidden = false;
+        debugLauncher.hidden = true;
+        debugLauncher.setAttribute('aria-expanded', 'true');
+        if (lastResult) renderDebug(lastResult);
+        renderEventLog();
+        document.getElementById('debugClose').focus({ preventScroll: true });
+      }
+
+      function closeDebug() {
+        debugPanel.hidden = true;
+        debugLauncher.hidden = false;
+        debugLauncher.setAttribute('aria-expanded', 'false');
+        debugLauncher.focus({ preventScroll: true });
+      }
+
+      debugLauncher.addEventListener('click', openDebug);
+      document.getElementById('debugClose').addEventListener('click', closeDebug);
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !debugPanel.hidden) closeDebug();
+      });
+
+      document.getElementById('copyDiagnostics').addEventListener('click', function () {
+        var text = UserSense.getDiagnostics(lastResult);
+        if (!text) return;
+
+        function done() {
+          logEvent('诊断信息已复制');
+        }
+
+        function fallbackCopy() {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          try {
+            document.execCommand('copy');
+            done();
+          } catch (error) {
+            console.log(text);
+          }
+          document.body.removeChild(area);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      logEvent('页面加载');
+    })();
+  </script>
+</body>
+
+</html>
