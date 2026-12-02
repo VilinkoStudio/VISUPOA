@@ -1559,17 +1559,17 @@
     </div>
   </footer>
 
-  <button type="button" id="debugLauncher" class="debug-launcher usersense-debug" aria-expanded="false"
+  <button type="button" id="debugLauncher" class="debug-launcher VISUPOA-debug" aria-expanded="false"
     aria-controls="debugPanel">
     <span class="launcher-dot"></span>
     <span>调试</span>
   </button>
 
-  <aside id="debugPanel" class="debug-panel usersense-debug" role="dialog" aria-label="UserSense 调试窗口" hidden>
+  <aside id="debugPanel" class="debug-panel VISUPOA-debug" role="dialog" aria-label="VISUPOA 调试窗口" hidden>
     <div class="debug-header">
       <div class="debug-title">
         <span class="debug-live-dot"></span>
-        <span>UserSense 调试</span>
+        <span>VISUPOA 调试</span>
         <span class="debug-tag">v2.0.0</span>
       </div>
       <div class="debug-controls">
@@ -1600,18 +1600,18 @@
       <ol id="debugLog" class="event-log"></ol>
 
       <p class="debug-foot">
-        页面不展示 UserSense 业务提示，所有判断仅在本窗口可见。
-        本窗口和“调试”按钮带有 <code>.usersense-debug</code> 类，不会被统计为业务操作。
+        页面不展示 VISUPOA 业务提示，所有判断仅在本窗口可见。
+        本窗口和“调试”按钮带有 <code>.VISUPOA-debug</code> 类，不会被统计为业务操作。
       </p>
     </div>
   </aside>
 
-  <script src="./api/v2.js"></script>
+  <script src="v2.js"></script>
   <script>
     (function () {
       'use strict';
 
-      if (!window.UserSense) {
+      if (!window.VISUPOA) {
         var fallback = document.getElementById('debugState');
         if (fallback) fallback.textContent = '未加载 v2.js';
         return;
@@ -1973,13 +1973,13 @@
         if (!debugPanel.hidden) renderDebug(result);
       }
 
-      UserSense.on('update', handleUpdate);
+      VISUPOA.on('update', handleUpdate);
 
-      UserSense.on('statechange', function (result) {
+      VISUPOA.on('statechange', function (result) {
         logEvent('内部状态变化：' + (STATE_LABELS[result.dominant] || result.dominant));
       });
 
-      UserSense.on('trigger', function (result) {
+      VISUPOA.on('trigger', function (result) {
         logEvent('内部触发：' + (STATE_LABELS[result.activeState] || result.activeState) + ' ' + scorePercent(result.confidence) + '%');
       });
 
@@ -2007,7 +2007,7 @@
       });
 
       document.getElementById('copyDiagnostics').addEventListener('click', function () {
-        var text = UserSense.getDiagnostics(lastResult);
+        var text = VISUPOA.getDiagnostics(lastResult);
         if (!text) return;
 
         function done() {
